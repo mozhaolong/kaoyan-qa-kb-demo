@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考研数学问答知识库 · 静态演示站</title>
+  <meta name="description" content="考研数学问答知识库静态演示站：两道预问真题的真实四层引擎回答快照（高精度 PDF 解析 × WeKnora 检索 × 专题 Wiki × 防幻觉校验）。" />
+  <meta property="og:title" content="考研数学问答知识库 · 静态演示站" />
+  <meta property="og:description" content="两道预问真题的真实四层引擎回答快照：含思考手记、引用出处、Wiki 命中与 WeKnora 原文切片。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f3ede0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/qa-data.js" defer></script>
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <div class="top-rule">
+    <span>KAOYAN MATH · KNOWLEDGE BASE</span>
+    <span class="top-rule__mid">STATIC DEMO / 预问快照</span>
+    <span>ARCHIVE 2026.12</span>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead__seal" aria-hidden="true">
+      <span>四层</span>
+      <span>校验</span>
+    </div>
+    <div class="masthead__text">
+      <p class="kicker">考研数学 · 可回查的问答知识库</p>
+      <h1>让每一道答案，<br /><em>都能翻回原书那一页。</em></h1>
+      <p class="lede">两道预问真题的真实回答快照。不是录屏，也不是静态摘要——它们由四层引擎 高精度 PDF 解析 × WeKnora 精确检索 × 考研专题 Wiki × 引用防幻觉校验 在本机真实运行生成后固化为离线页面。</p>
+    </div>
+    <div class="masthead__issue" aria-label="期号信息">
+      <span class="issue-label">STATIC ISSUE</span>
+      <strong>01</strong>
+      <span class="issue-date">2026 · 12</span>
+      <span class="issue-stamp">已校验</span>
+    </div>
+  </header>
+
+  <section class="stat-strip" id="stat-strip" aria-label="知识库规模"></section>
+
+  <main class="layout">
+    <aside class="rail" aria-label="预问问题导航">
+      <div class="rail__head">
+        <span>预问两题</span>
+        <span class="rail__count">PRESET / 02</span>
+      </div>
+      <nav id="question-list" class="question-list" aria-label="预问问题"></nav>
+      <div class="rail__note">
+        <p class="rail__note-title">关于本站</p>
+        <p>回答在同一天由真实本地四层引擎预生成并固化为静态快照，<strong>不连接实时后端与 LLM</strong>，也不包含任何原始 PDF。</p>
+        <p>点击引文标记可跳转到证据栏；右上角可重播推演或复制回答 Markdown。</p>
+      </div>
+      <div class="rail__legend" aria-hidden="true">
+        <span class="legend-dot"></span>
+        <span>真实数据 · 零实时依赖</span>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="stage__head">
+        <div class="stage__heading">
+          <p class="eyebrow" id="stage-eyebrow"></p>
+          <h2 class="stage__question" id="stage-question"></h2>
+        </div>
+        <div class="stage__meta" id="stage-meta"></div>
+      </div>
+
+      <div class="process" id="process" aria-label="四层处理流程与耗时"></div>
+
+      <article class="answer-card" id="answer-card">
+        <div class="answer-card__bar">
+          <div class="sheet-id"><span class="sheet-dot"></span><span>ANSWER SHEET</span><span class="sheet-sub" id="sheet-sub"></span></div>
+          <div class="answer-card__actions">
+            <button class="btn-ink" id="replay-btn" type="button">重播推演</button>
+            <button class="btn-ghost" id="copy-btn" type="button">复制回答</button>
+          </div>
+        </div>
+
+        <div class="thinking">
+          <button class="thinking__toggle" id="thinking-toggle" type="button" aria-expanded="false" aria-controls="thinking-body">
+            <span class="thinking__mark" aria-hidden="true">思</span>
+            <span class="thinking__label"><strong>推演手记</strong><span class="thinking__meta" id="thinking-meta"></span></span>
+            <span class="thinking__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="thinking__body" id="thinking-body" hidden>
+            <div class="thinking__content" id="thinking-content"></div>
+          </div>
+        </div>
+
+        <div class="answer-body" id="answer-body"></div>
+      </article>
+    </section>
+
+    <aside class="evidence" id="evidence" aria-label="证据与溯源">
+      <section class="verify-card" id="verify-card"></section>
+
+      <div class="evidence-tabs" role="tablist" aria-label="证据分类">
+        <button class="evidence-tab is-active" role="tab" type="button" data-tab="sources" aria-selected="true">引用出处</button>
+        <button class="evidence-tab" role="tab" type="button" data-tab="wiki" aria-selected="false">Wiki 命中</button>
+        <button class="evidence-tab" role="tab" type="button" data-tab="rag" aria-selected="false">RAG 切片</button>
+      </div>
+      <div class="evidence-panel" id="evidence-panel" role="tabpanel"></div>
+
+      <div class="evidence-note">
+        <p><strong>阅读提示</strong></p>
+        <p>「引用出处」来自回答内联标注的去重汇总；「Wiki 命中」与「RAG 切片」是本次问答实际召回并送入模型的证据节选。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-mark">kaoyan-qa-kb <span>·</span> 静态演示站</div>
+    <p>数据快照：2026-12-24 · 模型：deepseek-v4.1-flash · 17 份数学 PDF / 3,665 页 / 110,994 处 LaTeX 公式 / 8,581 条 RAG 切片</p>
+    <p class="footer-fine">本页为预生成静态演示，不提供实时问答；完整四层引擎说明与可交互 Demo 见项目 README。</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">本站需要启用 JavaScript 才能渲染两道预问真题的完整回答与 LaTeX 公式。</div>
+  </noscript>
+</body>
+</html>
