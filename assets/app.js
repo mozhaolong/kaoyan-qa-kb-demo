@@ -280,10 +280,25 @@
           rows.push(splitTableRow(lines[i]));
           i += 1;
         }
-        var thead = header.map(function (cell) { return '<th>' + renderInline(cell) + '</th>'; }).join('');
+        // 兼容模型输出中「表头 N 列、数据行 N+1 列（末尾挂引文）」的情况，避免丢弃引文标记
+        var colCount = header.length;
+        rows.forEach(function (row) { if (row.length > colCount) colCount = row.length; });
+        var theadCells = [];
+        for (var hc = 0; hc < colCount; hc += 1) {
+          var headerText = header[hc] || '';
+          if (!headerText && rows.length) {
+            var sample = rows[0][hc] || '';
+            headerText = sample.indexOf('[来源：') !== -1 ? '出处' : '';
+          }
+          theadCells.push('<th>' + renderInline(headerText) + '</th>');
+        }
+        var thead = theadCells.join('');
         var tbody = rows.map(function (row) {
-          var cells = header.map(function (_, idx) { return '<td>' + renderInline(row[idx] || '') + '</td>'; }).join('');
-          return '<tr>' + cells + '</tr>';
+          var cells = [];
+          for (var ci = 0; ci < colCount; ci += 1) {
+            cells.push('<td>' + renderInline(row[ci] || '') + '</td>');
+          }
+          return '<tr>' + cells.join('') + '</tr>';
         }).join('');
         out.push('<div class="table-wrap"><table><thead><tr>' + thead + '</tr></thead><tbody>' + tbody + '</tbody></table></div>');
         continue;
@@ -306,7 +321,16 @@
           i += 1;
         }
         if (listItems.length) {
-          out.push(renderListItems(listItems, 0, listItems[0].indent).html);
+          var listResult = renderListItems(listItems, 0, listItems[0].indent);
+          var listHtml = listResult.html;
+          var cursor = listResult.next;
+          while (cursor < listItems.length) {
+            var nextResult = renderListItems(listItems, cursor, listItems[cursor].indent);
+            if (nextResult.next <= cursor) break;
+            listHtml += nextResult.html;
+            cursor = nextResult.next;
+          }
+          out.push(listHtml);
         }
         continue;
       }
